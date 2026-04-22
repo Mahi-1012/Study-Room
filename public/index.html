@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collaborative Study Room</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- JOIN SCREEN -->
+  <div id="join-screen">
+    <div class="join-box">
+      <h1>📚 Collaborative Study Room</h1>
+      <p>Enter your name to join the room</p>
+      <input id="name-input" type="text" placeholder="Your name..." maxlength="20" />
+      <button onclick="join()">Join Room</button>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app" class="hidden">
+
+    <header>
+      <h1>📚 Collaborative Study Room</h1>
+      <div class="header-right">
+        <button class="header-btn" onclick="toggleParticipants()">👥 <span id="participant-count">0</span></button>
+        <button class="header-btn" id="raise-hand-btn" onclick="raiseHand()">✋ Raise Hand</button>
+        <button class="header-btn" onclick="toggleEmojiPanel()">😊 React</button>
+        <span id="user-badge"></span>
+        <button id="leave-btn" onclick="leaveRoom()">🚪 Leave</button>
+      </div>
+    </header>
+
+    <!-- Participants Panel -->
+    <div id="participants-panel" class="side-panel hidden">
+      <div class="side-panel-header">
+        👥 Participants
+        <button onclick="toggleParticipants()">✕</button>
+      </div>
+      <ul id="participants-list"></ul>
+    </div>
+
+    <!-- Emoji Panel -->
+    <div id="emoji-panel" class="hidden">
+      <span onclick="sendEmoji('👍')">👍</span>
+      <span onclick="sendEmoji('❤️')">❤️</span>
+      <span onclick="sendEmoji('😂')">😂</span>
+      <span onclick="sendEmoji('😮')">😮</span>
+      <span onclick="sendEmoji('👏')">👏</span>
+      <span onclick="sendEmoji('🔥')">🔥</span>
+      <span onclick="sendEmoji('🎉')">🎉</span>
+      <span onclick="sendEmoji('😢')">😢</span>
+    </div>
+
+    <!-- Floating emoji reactions -->
+    <div id="emoji-reactions"></div>
+
+    <div class="layout">
+
+      <!-- WHITEBOARD PANEL -->
+      <div class="panel whiteboard-panel">
+        <div class="panel-header">
+          🎨 Whiteboard
+          <div class="toolbar">
+            <label>Color:</label>
+            <input type="color" id="color-picker" value="#000000" />
+            <label>Size:</label>
+            <input type="range" id="brush-size" min="1" max="20" value="4" />
+            <button onclick="undoStroke()" title="Undo (Ctrl+Z)">↩ Undo</button>
+            <button onclick="clearBoard()">🗑 Clear</button>
+            <button onclick="saveWhiteboard()">💾 Save</button>
+          </div>
+        </div>
+        <div id="drawing-status"></div>
+        <canvas id="board" width="700" height="500"></canvas>
+      </div>
+
+      <!-- RIGHT PANEL: Pomodoro + Chat -->
+      <div class="right-col">
+
+        <!-- POMODORO TIMER -->
+        <div class="panel pomodoro-panel">
+          <div class="panel-header">⏱ Pomodoro Timer</div>
+          <div class="pomodoro-body">
+            <div id="pomodoro-display">25:00</div>
+            <div class="pomodoro-mode">
+              <button class="mode-btn active" id="btn-study" onclick="resetPomodoro('study')">Study 25m</button>
+              <button class="mode-btn" id="btn-break" onclick="resetPomodoro('break')">Break 5m</button>
+            </div>
+            <div class="pomodoro-controls">
+              <button onclick="startPomodoro()">▶ Start</button>
+              <button onclick="pausePomodoro()">⏸ Pause</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHAT PANEL -->
+        <div class="panel chat-panel">
+          <div class="panel-header">💬 Chat</div>
+          <ul id="messages"></ul>
+          <div id="typing-indicator"></div>
+          <div class="chat-input">
+            <input id="msg-input" type="text" placeholder="Type a message..." maxlength="200" />
+            <button onclick="sendMessage()">Send</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="chat.js"></script>
+  <script src="whiteboard.js"></script>
+
+</body>
+</html>
