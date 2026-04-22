@@ -2,13 +2,19 @@ const express = require("express");
 const app = express();
 const http = require("http").createServer(app);
 const io = require("socket.io")(http);
-const Database = require("better-sqlite3");
+const sqlite3 = require('sqlite3').verbose();
 
 app.use(express.static("public"));
 
 // ── SQLite Setup ──
-const db = new Database("studyroom.db");
-db.exec(`
+const db = new sqlite3.Database('./studyroom.db', (err) => {
+  if (err) {
+    console.error(err.message);
+  } else {
+    console.log("SQLite database ready");
+  }
+});
+db.run(`
   CREATE TABLE IF NOT EXISTS messages (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     username TEXT,
@@ -135,6 +141,7 @@ function broadcastParticipants() {
   io.emit("participants", participants);
 }
 
-http.listen(3000, () => {
-  console.log("Server running at http://localhost:3000");
+const PORT = process.env.PORT || 3000;
+http.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
 });
